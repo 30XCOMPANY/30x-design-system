@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "title": "Empty State",
+  "description": "A placeholder display for empty content areas with optional action.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/empty-state/empty-state.tsx",
+      "content": "/**\n * [INPUT]: cn from @/lib/utils, SquarePlus from lucide-react\n * [OUTPUT]: EmptyStatePresentational -- empty state placeholder\n * [POS]: ui-patterns/empty-state, standalone presentational fragment\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\";\nimport { SquarePlus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  EmptyStatePresentational                                           */\n/* ------------------------------------------------------------------ */\n\ninterface EmptyStatePresentationalProps {\n  icon?: React.ElementType;\n  title: string;\n  description?: string;\n  children?: React.ReactNode;\n  className?: string;\n}\n\nfunction EmptyStatePresentational({\n  icon: Icon = SquarePlus,\n  title,\n  description,\n  children,\n  className,\n}: EmptyStatePresentationalProps) {\n  return (\n    <div\n      className={cn(\n        \"flex flex-col items-center justify-center gap-4 py-16 text-center\",\n        className,\n      )}\n    >\n      <div className=\"rounded-lg border border-dashed p-3 text-muted-foreground\">\n        <Icon className=\"size-6\" />\n      </div>\n\n      <div className=\"flex flex-col gap-1\">\n        <h3 className=\"text-sm font-medium\">{title}</h3>\n        {description && (\n          <p className=\"text-sm text-muted-foreground max-w-sm\">{description}</p>\n        )}\n      </div>\n\n      {children && <div className=\"flex items-center gap-2\">{children}</div>}\n    </div>\n  );\n}\n\nexport { EmptyStatePresentational };\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

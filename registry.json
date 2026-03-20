@@ -1,0 +1,890 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "30x",
+  "homepage": "https://github.com/30XCOMPANY/30x-design-system",
+  "items": [
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "A vertically stacked set of interactive headings that reveal content.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/accordion/accordion.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Displays a callout for important information with variant styles.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/alert/alert.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user to confirm a critical action.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "registry/new-york/alert-dialog/alert-dialog.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Displays content within a desired aspect ratio.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/aspect-ratio/aspect-ratio.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "An image element with a fallback for representing the user.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/avatar/avatar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A small status descriptor for UI elements.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/badge/badge.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Displays the path to the current resource using a hierarchy of links.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/breadcrumb/breadcrumb.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A clickable element that triggers an action or event.",
+      "dependencies": ["class-variance-authority", "radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/button/button.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A date field component that allows date selection.",
+      "dependencies": ["react-day-picker", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "registry/new-york/calendar/calendar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A container that groups related content and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/card/card.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "A slideshow component for cycling through elements.",
+      "dependencies": ["embla-carousel-react", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "registry/new-york/carousel/carousel.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control that allows the user to toggle between checked and unchecked.",
+      "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/checkbox/checkbox.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "An interactive component that expands and collapses content.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/collapsible/collapsible.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A command menu with search and keyboard navigation.",
+      "dependencies": ["cmdk", "lucide-react"],
+      "registryDependencies": ["dialog"],
+      "files": [
+        { "path": "registry/new-york/command/command.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "A menu that appears on right-click with contextual actions.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/context-menu/context-menu.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "A popover-driven date picker built on top of calendar and button.",
+      "dependencies": ["date-fns", "lucide-react"],
+      "registryDependencies": ["button", "calendar", "popover"],
+      "files": [
+        { "path": "registry/new-york/date-picker/date-picker.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal window that overlays content and requires interaction.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "registry/new-york/dialog/dialog.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen.",
+      "dependencies": ["vaul"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/drawer/drawer.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A menu of options triggered by a button.",
+      "dependencies": ["@radix-ui/react-dropdown-menu", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/dropdown-menu/dropdown-menu.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "expanding-textarea",
+      "type": "registry:ui",
+      "title": "Expanding Textarea",
+      "description": "A textarea that auto-expands as the user types.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/expanding-textarea/expanding-textarea.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "A form field wrapper with label, description, and error message slots.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/field/field.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Building blocks for forms with react-hook-form integration.",
+      "dependencies": ["radix-ui", "react-hook-form"],
+      "registryDependencies": ["label"],
+      "files": [
+        { "path": "registry/new-york/form/form.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A card that appears on hover for previewing content.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/hover-card/hover-card.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A basic text input field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/input/input.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "A one-time password input with individual character slots.",
+      "dependencies": ["input-otp", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/input-otp/input-otp.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "An accessible label tied to a form control.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/label/label.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A horizontal menu bar with dropdown sub-menus.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/menubar/menubar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "mermaid",
+      "type": "registry:ui",
+      "title": "Mermaid",
+      "description": "Renders mermaid diagram syntax as an SVG visualization.",
+      "dependencies": ["mermaid"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/mermaid/mermaid.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "nav-menu",
+      "type": "registry:ui",
+      "title": "Nav Menu",
+      "description": "A vertical navigation menu for sidebar layouts.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/nav-menu/nav-menu.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "title": "Navigation Menu",
+      "description": "A collection of links for site navigation with sub-menus.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/navigation-menu/navigation-menu.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Navigation controls for paging through content.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "registry/new-york/pagination/pagination.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating panel anchored to a trigger element.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/popover/popover.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A horizontal bar that indicates completion progress.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/progress/progress.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "A set of mutually exclusive radio options.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/radio-group/radio-group.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "radio-group-card",
+      "type": "registry:ui",
+      "title": "Radio Group Card",
+      "description": "Card-style radio options for selecting one of several choices.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/radio-group-card/radio-group-card.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "radio-group-stacked",
+      "type": "registry:ui",
+      "title": "Radio Group Stacked",
+      "description": "Vertically stacked radio options with visible circle indicators.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/radio-group-stacked/radio-group-stacked.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Resizable panel groups with draggable handles.",
+      "dependencies": ["react-resizable-panels", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/resizable/resizable.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scrollable viewport with custom styled scrollbars.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/scroll-area/scroll-area.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A dropdown for selecting a value from a list of options.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/select/select.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A visual divider between content sections.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/separator/separator.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A dialog-like panel that slides in from the edge of the screen.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/sheet/sheet.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A collapsible side navigation with mobile responsive sheet fallback.",
+      "dependencies": ["class-variance-authority", "radix-ui", "lucide-react"],
+      "registryDependencies": ["button", "input", "separator", "sheet", "skeleton", "tooltip", "use-mobile"],
+      "files": [
+        { "path": "registry/new-york/sidebar/sidebar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "A placeholder loading animation for content.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/skeleton/skeleton.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A draggable input for selecting a numeric value within a range.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/slider/slider.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Toast notifications powered by sonner with theme-aware styling.",
+      "dependencies": ["sonner", "next-themes", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/sonner/sonner.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A toggle control that switches between on and off states.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/switch/switch.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A structured data display with rows and columns.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/table/table.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabbed navigation for switching between content panels.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/tabs/tabs.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text input field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/textarea/textarea.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A two-state button that can be toggled on or off.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/toggle/toggle.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "A group of toggle buttons where one or more can be active.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": ["toggle"],
+      "files": [
+        { "path": "registry/new-york/toggle-group/toggle-group.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A floating label that appears on hover to describe an element.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/tooltip/tooltip.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "A hierarchical tree display with expand/collapse and keyboard navigation.",
+      "dependencies": ["react-accessible-treeview", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/tree-view/tree-view.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "admonition",
+      "type": "registry:block",
+      "title": "Admonition",
+      "description": "A styled callout block for tips, warnings, and informational notes.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/admonition/admonition.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "assistant-chat",
+      "type": "registry:block",
+      "title": "Assistant Chat",
+      "description": "An AI chat input form with slash-command popover support.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "popover", "command", "expanding-textarea"],
+      "files": [
+        { "path": "registry/new-york/assistant-chat/assistant-chat.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "confirmation-modal",
+      "type": "registry:block",
+      "title": "Confirmation Modal",
+      "description": "A dialog for confirming destructive or important actions.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["dialog", "button"],
+      "files": [
+        { "path": "registry/new-york/confirmation-modal/confirmation-modal.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "data-input",
+      "type": "registry:block",
+      "title": "Data Input",
+      "description": "An input with copy-to-clipboard and show/hide password capabilities.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["input", "button"],
+      "files": [
+        { "path": "registry/new-york/data-input/data-input.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:block",
+      "title": "Empty State",
+      "description": "A placeholder display for empty content areas with optional action.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/empty-state/empty-state.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "error-display",
+      "type": "registry:block",
+      "title": "Error Display",
+      "description": "A card-based error message display with optional retry action.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["card", "button"],
+      "files": [
+        { "path": "registry/new-york/error-display/error-display.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:block",
+      "title": "Filter Bar",
+      "description": "A composable filter bar with popover-based filter creation and badge display.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "input", "popover", "select", "badge", "date-picker", "checkbox"],
+      "files": [
+        { "path": "registry/new-york/filter-bar/filter-bar.tsx", "type": "registry:component" },
+        { "path": "registry/new-york/filter-bar/add-filter-popover.tsx", "type": "registry:component" },
+        { "path": "registry/new-york/filter-bar/filter-badge.tsx", "type": "registry:component" },
+        { "path": "registry/new-york/filter-bar/types.ts", "type": "registry:lib" }
+      ]
+    },
+    {
+      "name": "form-item-layout",
+      "type": "registry:block",
+      "title": "Form Item Layout",
+      "description": "A layout wrapper for form fields with label and description slots.",
+      "dependencies": [],
+      "registryDependencies": ["label"],
+      "files": [
+        { "path": "registry/new-york/form-item-layout/form-item-layout.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "info-tooltip",
+      "type": "registry:block",
+      "title": "Info Tooltip",
+      "description": "An info icon with a tooltip for contextual help text.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["tooltip"],
+      "files": [
+        { "path": "registry/new-york/info-tooltip/info-tooltip.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "inner-side-menu",
+      "type": "registry:block",
+      "title": "Inner Side Menu",
+      "description": "A collapsible side navigation menu with search and sorting.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["collapsible", "input", "skeleton", "dropdown-menu", "button"],
+      "files": [
+        { "path": "registry/new-york/inner-side-menu/inner-side-menu.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "logs-bar-chart",
+      "type": "registry:block",
+      "title": "Logs Bar Chart",
+      "description": "A stacked bar chart for visualizing log severity over time.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/logs-bar-chart/logs-bar-chart.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "metric-card",
+      "type": "registry:block",
+      "title": "Metric Card",
+      "description": "A compound card displaying a metric value with optional sparkline chart.",
+      "dependencies": ["recharts"],
+      "registryDependencies": ["card", "skeleton", "info-tooltip"],
+      "files": [
+        { "path": "registry/new-york/metric-card/metric-card.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:block",
+      "title": "Multi Select",
+      "description": "A multi-value select with search, badges, and keyboard navigation.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["popover", "command", "badge"],
+      "files": [
+        { "path": "registry/new-york/multi-select/multi-select.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "page-container",
+      "type": "registry:block",
+      "title": "Page Container",
+      "description": "A max-width container that centers page content with consistent padding.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/page-container/page-container.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "A compound page header with breadcrumb, title, description, and action slots.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/page-header/page-header.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "page-section",
+      "type": "registry:block",
+      "title": "Page Section",
+      "description": "A titled section wrapper for organizing page content.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/page-section/page-section.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "status-codes",
+      "type": "registry:block",
+      "title": "Status Codes",
+      "description": "Color-coded HTTP status code badges.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/status-codes/status-codes.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:block",
+      "title": "Table of Contents",
+      "description": "A scrollable table of contents with active section highlighting.",
+      "dependencies": [],
+      "registryDependencies": ["scroll-area"],
+      "files": [
+        { "path": "registry/new-york/table-of-contents/table-of-contents.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "text-confirm-dialog",
+      "type": "registry:block",
+      "title": "Text Confirm Dialog",
+      "description": "A destructive action guard dialog requiring typed text confirmation.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["dialog", "input", "button"],
+      "files": [
+        { "path": "registry/new-york/text-confirm-dialog/text-confirm-dialog.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "social-auth",
+      "type": "registry:block",
+      "title": "Social Auth",
+      "description": "Social authentication buttons with Supabase OAuth integration.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "registry/new-york/social-auth/social-auth.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:block",
+      "title": "Dropzone",
+      "description": "A drag-and-drop file upload zone with progress and Supabase storage.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button", "progress"],
+      "files": [
+        { "path": "registry/new-york/dropzone/dropzone.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "realtime-cursor",
+      "type": "registry:block",
+      "title": "Realtime Cursor",
+      "description": "Live multi-user cursor presence powered by Supabase Realtime.",
+      "dependencies": ["@supabase/supabase-js"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/realtime-cursor/realtime-cursor.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "current-user-avatar",
+      "type": "registry:block",
+      "title": "Current User Avatar",
+      "description": "Displays the currently authenticated user's avatar from Supabase.",
+      "dependencies": [],
+      "registryDependencies": ["avatar", "skeleton"],
+      "files": [
+        { "path": "registry/new-york/current-user-avatar/current-user-avatar.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "realtime-avatar-stack",
+      "type": "registry:block",
+      "title": "Realtime Avatar Stack",
+      "description": "Stacked avatars showing online users via Supabase Realtime presence.",
+      "dependencies": [],
+      "registryDependencies": ["avatar"],
+      "files": [
+        { "path": "registry/new-york/realtime-avatar-stack/realtime-avatar-stack.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "realtime-chat",
+      "type": "registry:block",
+      "title": "Realtime Chat",
+      "description": "A real-time chat interface powered by Supabase Realtime broadcast.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["scroll-area", "avatar", "button", "expanding-textarea"],
+      "files": [
+        { "path": "registry/new-york/realtime-chat/realtime-chat.tsx", "type": "registry:component" }
+      ]
+    },
+    {
+      "name": "use-infinite-query",
+      "type": "registry:hook",
+      "title": "useInfiniteQuery",
+      "description": "A generic paginated data fetching hook for Supabase tables.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/use-infinite-query/use-infinite-query.ts", "type": "registry:hook" }
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "title": "useIsMobile",
+      "description": "A hook that detects mobile viewport breakpoints.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "registry/new-york/use-mobile/use-mobile.ts", "type": "registry:hook" }
+      ]
+    }
+  ]
+}

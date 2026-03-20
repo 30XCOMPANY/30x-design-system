@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group-card",
+  "title": "Radio Group Card",
+  "description": "Card-style radio options for selecting one of several choices.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/radio-group-card/radio-group-card.tsx",
+      "content": "\"use client\"\n\n/**\n * [INPUT]: radix-ui RadioGroup primitive, @/lib/utils cn()\n * [OUTPUT]: RadioGroupCard container, RadioGroupCardItem card-style radio\n * [POS]: components/ui atom, card-style radio selection built on Radix\n * [PROTOCOL]: update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\"\nimport { RadioGroup as RadioGroupPrimitive } from \"radix-ui\"\n\nimport { cn } from \"@/lib/utils\"\n\n/* ------------------------------------------------------------------ */\n/*  RadioGroupCard                                                     */\n/* ------------------------------------------------------------------ */\n\nfunction RadioGroupCard({\n  className,\n  ...props\n}: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {\n  return (\n    <RadioGroupPrimitive.Root\n      data-slot=\"radio-group-card\"\n      className={cn(\"grid gap-3\", className)}\n      {...props}\n    />\n  )\n}\n\n/* ------------------------------------------------------------------ */\n/*  RadioGroupCardItem                                                 */\n/* ------------------------------------------------------------------ */\n\ninterface RadioGroupCardItemProps\n  extends Omit<\n    React.ComponentProps<typeof RadioGroupPrimitive.Item>,\n    \"id\"\n  > {\n  id: string\n  label: string\n}\n\nfunction RadioGroupCardItem({\n  className,\n  id,\n  label,\n  value,\n  children,\n  ...props\n}: RadioGroupCardItemProps) {\n  return (\n    <RadioGroupPrimitive.Item\n      data-slot=\"radio-group-card-item\"\n      id={id}\n      value={value}\n      className={cn(\n        \"group relative cursor-pointer rounded-lg border border-input bg-transparent p-4 text-left shadow-xs outline-none transition-[color,box-shadow,border-color]\",\n        \"hover:border-ring/50\",\n        \"focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n        \"data-[state=checked]:border-ring data-[state=checked]:ring-[3px] data-[state=checked]:ring-ring/50\",\n        \"disabled:cursor-not-allowed disabled:opacity-50\",\n        \"dark:bg-input/30\",\n        className\n      )}\n      {...props}\n    >\n      <label\n        htmlFor={id}\n        className=\"cursor-pointer text-sm font-medium leading-none select-none group-disabled:cursor-not-allowed\"\n      >\n        {label}\n      </label>\n      {children && (\n        <div className=\"mt-2 text-sm text-muted-foreground\">\n          {children}\n        </div>\n      )}\n    </RadioGroupPrimitive.Item>\n  )\n}\n\nexport { RadioGroupCard, RadioGroupCardItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

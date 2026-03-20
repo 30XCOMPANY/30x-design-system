@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expanding-textarea",
+  "title": "Expanding Textarea",
+  "description": "A textarea that auto-expands as the user types.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/expanding-textarea/expanding-textarea.tsx",
+      "content": "\"use client\"\n\n/**\n * [INPUT]: react hooks (useRef, useEffect, useCallback), @/lib/utils cn()\n * [OUTPUT]: ExpandingTextarea component\n * [POS]: components/ui atom, auto-growing textarea that adjusts height to content\n * [PROTOCOL]: update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/* ------------------------------------------------------------------ */\n/*  ExpandingTextarea                                                  */\n/* ------------------------------------------------------------------ */\n\nfunction ExpandingTextarea({\n  className,\n  value,\n  onChange,\n  ...props\n}: React.ComponentProps<\"textarea\">) {\n  const ref = React.useRef<HTMLTextAreaElement>(null)\n\n  const adjustHeight = React.useCallback(() => {\n    const el = ref.current\n    if (!el) return\n    el.style.height = \"auto\"\n    el.style.height = `${el.scrollHeight}px`\n  }, [])\n\n  React.useEffect(() => {\n    adjustHeight()\n  }, [value, adjustHeight])\n\n  const handleChange = React.useCallback(\n    (e: React.ChangeEvent<HTMLTextAreaElement>) => {\n      onChange?.(e)\n      adjustHeight()\n    },\n    [onChange, adjustHeight]\n  )\n\n  return (\n    <textarea\n      ref={ref}\n      data-slot=\"expanding-textarea\"\n      rows={1}\n      value={value}\n      onChange={handleChange}\n      className={cn(\n        \"flex w-full resize-none overflow-hidden rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { ExpandingTextarea }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

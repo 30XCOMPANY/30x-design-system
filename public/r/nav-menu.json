@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "nav-menu",
+  "title": "Nav Menu",
+  "description": "A vertical navigation menu for sidebar layouts.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/nav-menu/nav-menu.tsx",
+      "content": "/**\n * [INPUT]: react, @/lib/utils cn()\n * [OUTPUT]: NavMenu container, NavMenuItem tab item\n * [POS]: components/ui atom, horizontal underline tab navigation\n * [PROTOCOL]: update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/* ------------------------------------------------------------------ */\n/*  NavMenu                                                            */\n/* ------------------------------------------------------------------ */\n\nfunction NavMenu({\n  className,\n  ...props\n}: React.ComponentProps<\"nav\">) {\n  return (\n    <nav\n      data-slot=\"nav-menu\"\n      className={cn(\n        \"flex items-center gap-1 border-b border-border\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\n/* ------------------------------------------------------------------ */\n/*  NavMenuItem                                                        */\n/* ------------------------------------------------------------------ */\n\ninterface NavMenuItemProps extends React.ComponentProps<\"a\"> {\n  active?: boolean\n}\n\nfunction NavMenuItem({\n  className,\n  active = false,\n  children,\n  ...props\n}: NavMenuItemProps) {\n  return (\n    <a\n      data-slot=\"nav-menu-item\"\n      data-active={active}\n      aria-current={active ? \"page\" : undefined}\n      className={cn(\n        \"relative inline-flex items-center gap-2 px-3 py-2 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:rounded-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n        \"after:absolute after:inset-x-0 after:bottom-[-1px] after:h-0.5 after:rounded-full after:transition-opacity\",\n        active\n          ? \"text-foreground after:bg-foreground after:opacity-100\"\n          : \"after:opacity-0\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </a>\n  )\n}\n\nexport { NavMenu, NavMenuItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

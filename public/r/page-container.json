@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-container",
+  "title": "Page Container",
+  "description": "A max-width container that centers page content with consistent padding.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/page-container/page-container.tsx",
+      "content": "/**\n * [INPUT]: cn from @/lib/utils\n * [OUTPUT]: PageContainer -- page width container with size variants\n * [POS]: ui-patterns/page-container, layout wrapper fragment\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  Size map                                                           */\n/* ------------------------------------------------------------------ */\n\nconst sizeClass: Record<string, string> = {\n  small: \"max-w-3xl\",\n  default: \"max-w-6xl\",\n  large: \"max-w-[1600px]\",\n  full: \"\",\n};\n\n/* ------------------------------------------------------------------ */\n/*  PageContainer                                                      */\n/* ------------------------------------------------------------------ */\n\ninterface PageContainerProps {\n  size?: \"small\" | \"default\" | \"large\" | \"full\";\n  className?: string;\n  children?: React.ReactNode;\n}\n\nfunction PageContainer({\n  size = \"default\",\n  className,\n  children,\n}: PageContainerProps) {\n  return (\n    <div\n      className={cn(\"mx-auto w-full px-6 lg:px-8\", sizeClass[size], className)}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport { PageContainer };\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

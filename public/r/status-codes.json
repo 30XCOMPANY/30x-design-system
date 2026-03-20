@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-codes",
+  "title": "Status Codes",
+  "description": "Color-coded HTTP status code badges.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/status-codes/status-codes.tsx",
+      "content": "/**\n * [INPUT]: cn from @/lib/utils\n * [OUTPUT]: StatusCode -- HTTP status code pill with method label\n * [POS]: ui-patterns/status-codes, standalone presentational fragment\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  Color mapping                                                      */\n/* ------------------------------------------------------------------ */\n\nfunction statusColor(code: number): string {\n  if (code >= 500) return \"text-destructive\";\n  if (code >= 400) return \"text-yellow-600 dark:text-yellow-500\";\n  return \"text-muted-foreground\";\n}\n\n/* ------------------------------------------------------------------ */\n/*  StatusCode                                                         */\n/* ------------------------------------------------------------------ */\n\ninterface StatusCodeProps {\n  statusCode?: number | string;\n  method?: string;\n  className?: string;\n}\n\nfunction StatusCode({ statusCode, method, className }: StatusCodeProps) {\n  const numeric =\n    typeof statusCode === \"string\" ? parseInt(statusCode, 10) : statusCode;\n  const color = numeric && !Number.isNaN(numeric)\n    ? statusColor(numeric)\n    : \"text-muted-foreground\";\n\n  return (\n    <span\n      className={cn(\n        \"inline-flex items-center gap-1.5 rounded-md px-2 py-0.5\",\n        \"bg-muted text-xs font-mono font-medium\",\n        className,\n      )}\n    >\n      {method && (\n        <span className=\"text-muted-foreground uppercase\">{method}</span>\n      )}\n      {statusCode != null && <span className={color}>{statusCode}</span>}\n    </span>\n  );\n}\n\nexport { StatusCode };\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

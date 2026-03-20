@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-item-layout",
+  "title": "Form Item Layout",
+  "description": "A layout wrapper for form fields with label and description slots.",
+  "dependencies": [],
+  "registryDependencies": [
+    "label"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/form-item-layout/form-item-layout.tsx",
+      "content": "/**\n * [INPUT]: Label from @/components/ui/label, cn from @/lib/utils\n * [OUTPUT]: FormItemLayout -- unified form field wrapper with label, description, error\n * [POS]: ui-patterns/form-item-layout, replaces FormItem+FormLabel+FormMessage+FormDescription\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\nimport * as React from \"react\";\nimport { Label } from \"@/components/ui/label\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  Types                                                              */\n/* ------------------------------------------------------------------ */\n\ninterface FormItemLayoutProps {\n  label?: string;\n  description?: string;\n  labelOptional?: string;\n  layout?: \"vertical\" | \"horizontal\";\n  beforeLabel?: React.ReactNode;\n  afterLabel?: React.ReactNode;\n  children: React.ReactNode;\n  className?: string;\n}\n\n/* ------------------------------------------------------------------ */\n/*  LabelBlock                                                         */\n/* ------------------------------------------------------------------ */\n\nfunction LabelBlock({\n  label,\n  labelOptional,\n  description,\n  beforeLabel,\n  afterLabel,\n}: Pick<\n  FormItemLayoutProps,\n  \"label\" | \"labelOptional\" | \"description\" | \"beforeLabel\" | \"afterLabel\"\n>) {\n  if (!label && !description) return null;\n\n  return (\n    <div className=\"flex flex-col gap-1\">\n      {(label || beforeLabel || afterLabel) && (\n        <div className=\"flex items-center gap-2\">\n          {beforeLabel}\n          {label && (\n            <Label>\n              {label}\n              {labelOptional && (\n                <span className=\"ml-1 text-xs font-normal text-muted-foreground\">\n                  ({labelOptional})\n                </span>\n              )}\n            </Label>\n          )}\n          {afterLabel}\n        </div>\n      )}\n      {description && (\n        <p className=\"text-xs text-muted-foreground\">{description}</p>\n      )}\n    </div>\n  );\n}\n\n/* ------------------------------------------------------------------ */\n/*  FormItemLayout                                                     */\n/* ------------------------------------------------------------------ */\n\nfunction FormItemLayout({\n  label,\n  description,\n  labelOptional,\n  layout = \"vertical\",\n  beforeLabel,\n  afterLabel,\n  children,\n  className,\n}: FormItemLayoutProps) {\n  const labelBlock = (\n    <LabelBlock\n      label={label}\n      labelOptional={labelOptional}\n      description={description}\n      beforeLabel={beforeLabel}\n      afterLabel={afterLabel}\n    />\n  );\n\n  if (layout === \"horizontal\") {\n    return (\n      <div className={cn(\"flex items-start gap-4\", className)}>\n        <div className=\"w-1/3 pt-2\">{labelBlock}</div>\n        <div className=\"w-2/3\">{children}</div>\n      </div>\n    );\n  }\n\n  return (\n    <div className={cn(\"flex flex-col gap-2\", className)}>\n      {labelBlock}\n      {children}\n    </div>\n  );\n}\n\nexport { FormItemLayout };\nexport type { FormItemLayoutProps };\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

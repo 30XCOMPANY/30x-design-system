@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "current-user-avatar",
+  "title": "Current User Avatar",
+  "description": "Displays the currently authenticated user's avatar from Supabase.",
+  "dependencies": [],
+  "registryDependencies": [
+    "avatar",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/current-user-avatar/current-user-avatar.tsx",
+      "content": "/**\n * [INPUT]: @/lib/supabase/client createClient, @/components/ui/avatar Avatar/AvatarImage/AvatarFallback,\n *          @/components/ui/skeleton Skeleton, @/lib/utils cn\n * [OUTPUT]: CurrentUserAvatar component — displays logged-in user's avatar from Supabase Auth\n * [POS]: blocks/ auth-aware avatar, fetches user on mount and renders with size variants\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { Avatar, AvatarImage, AvatarFallback } from \"@/components/ui/avatar\";\nimport { Skeleton } from \"@/components/ui/skeleton\";\nimport { createClient } from \"@/lib/supabase/client\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  Types                                                              */\n/* ------------------------------------------------------------------ */\n\ninterface CurrentUserAvatarProps {\n  size?: \"sm\" | \"default\" | \"lg\";\n  className?: string;\n}\n\nconst SIZE_CLASS: Record<NonNullable<CurrentUserAvatarProps[\"size\"]>, string> = {\n  sm: \"size-6\",\n  default: \"size-8\",\n  lg: \"size-10\",\n};\n\n/* ------------------------------------------------------------------ */\n/*  CurrentUserAvatar                                                  */\n/* ------------------------------------------------------------------ */\n\nexport function CurrentUserAvatar({\n  size = \"default\",\n  className,\n}: CurrentUserAvatarProps) {\n  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);\n  const [fallback, setFallback] = useState<string>(\"\");\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    async function fetchUser() {\n      const supabase = createClient();\n      const { data } = await supabase.auth.getUser();\n      const user = data?.user;\n\n      if (user) {\n        const url = user.user_metadata?.avatar_url as string | undefined;\n        const email = user.email ?? \"\";\n        setAvatarUrl(url ?? null);\n        setFallback(email.charAt(0).toUpperCase());\n      }\n\n      setLoading(false);\n    }\n\n    fetchUser();\n  }, []);\n\n  if (loading) {\n    return <Skeleton className={cn(\"rounded-full\", SIZE_CLASS[size], className)} />;\n  }\n\n  return (\n    <Avatar size={size} className={className}>\n      {avatarUrl && <AvatarImage src={avatarUrl} alt=\"User avatar\" />}\n      <AvatarFallback>{fallback}</AvatarFallback>\n    </Avatar>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

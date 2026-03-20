@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mermaid",
+  "title": "Mermaid",
+  "description": "Renders mermaid diagram syntax as an SVG visualization.",
+  "dependencies": [
+    "mermaid"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/new-york/mermaid/mermaid.tsx",
+      "content": "\"use client\"\n\n/**\n * [INPUT]: mermaid (dynamic import, SSR-safe), react (useEffect, useId, useState)\n *          @/lib/utils (cn)\n * [OUTPUT]: Mermaid diagram renderer component\n * [POS]: components/ui visualization atom, renders mermaid chart syntax as SVG\n * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md\n */\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/* ------------------------------------------------------------------ */\n/*  Mermaid                                                           */\n/* ------------------------------------------------------------------ */\n\ninterface MermaidProps {\n  chart: string\n  className?: string\n}\n\nfunction Mermaid({ chart, className }: MermaidProps) {\n  const id = React.useId()\n  const containerId = `mermaid-${id.replace(/:/g, \"\")}`\n  const [svg, setSvg] = React.useState<string>(\"\")\n  const [error, setError] = React.useState<string | null>(null)\n\n  React.useEffect(() => {\n    if (!chart) return\n\n    let cancelled = false\n\n    async function render() {\n      try {\n        const mermaid = (await import(\"mermaid\")).default\n\n        mermaid.initialize({\n          startOnLoad: false,\n          theme: \"default\",\n          securityLevel: \"loose\",\n        })\n\n        const { svg: rendered } = await mermaid.render(containerId, chart)\n\n        if (!cancelled) {\n          setSvg(rendered)\n          setError(null)\n        }\n      } catch (err) {\n        if (!cancelled) {\n          setError(err instanceof Error ? err.message : \"Failed to render diagram\")\n          setSvg(\"\")\n        }\n      }\n    }\n\n    render()\n\n    return () => {\n      cancelled = true\n    }\n  }, [chart, containerId])\n\n  if (error) {\n    return (\n      <div\n        data-slot=\"mermaid\"\n        className={cn(\n          \"rounded-md border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive\",\n          className\n        )}\n      >\n        <p className=\"font-medium\">Diagram render error</p>\n        <pre className=\"mt-2 whitespace-pre-wrap text-xs\">{error}</pre>\n      </div>\n    )\n  }\n\n  return (\n    <div\n      data-slot=\"mermaid\"\n      className={cn(\"flex items-center justify-center overflow-auto\", className)}\n      dangerouslySetInnerHTML={{ __html: svg }}\n    />\n  )\n}\n\nexport { Mermaid }\nexport type { MermaidProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

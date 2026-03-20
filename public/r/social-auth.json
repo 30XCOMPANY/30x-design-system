@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "social-auth",
+  "title": "Social Auth",
+  "description": "Social authentication buttons with Supabase OAuth integration.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/social-auth/social-auth.tsx",
+      "content": "/**\n * [INPUT]: @/lib/supabase/client createClient, @/components/ui/button Button, lucide-react Github\n * [OUTPUT]: SocialAuth component — OAuth login buttons for github/google\n * [POS]: blocks/ auth entry point, renders provider buttons that trigger Supabase OAuth flow\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\"use client\";\n\nimport { useState } from \"react\";\nimport { Github } from \"lucide-react\";\nimport { Button } from \"@/components/ui/button\";\nimport { createClient } from \"@/lib/supabase/client\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  Google icon — minimal inline SVG                                   */\n/* ------------------------------------------------------------------ */\n\nfunction GoogleIcon({ className }: { className?: string }) {\n  return (\n    <svg\n      className={className}\n      viewBox=\"0 0 24 24\"\n      fill=\"currentColor\"\n      aria-hidden=\"true\"\n    >\n      <path d=\"M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z\" />\n      <path d=\"M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z\" />\n      <path d=\"M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.42 3.45 1.18 4.93l3.66-2.84z\" />\n      <path d=\"M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z\" />\n    </svg>\n  );\n}\n\n/* ------------------------------------------------------------------ */\n/*  Provider metadata                                                  */\n/* ------------------------------------------------------------------ */\n\ntype Provider = \"github\" | \"google\";\n\nconst PROVIDER_META: Record<Provider, { label: string; icon: React.ReactNode }> = {\n  github: { label: \"GitHub\", icon: <Github /> },\n  google: { label: \"Google\", icon: <GoogleIcon className=\"size-4\" /> },\n};\n\n/* ------------------------------------------------------------------ */\n/*  SocialAuth                                                         */\n/* ------------------------------------------------------------------ */\n\ninterface SocialAuthProps {\n  providers?: Provider[];\n  redirectTo?: string;\n  className?: string;\n}\n\nexport function SocialAuth({\n  providers = [\"github\", \"google\"],\n  redirectTo,\n  className,\n}: SocialAuthProps) {\n  const [loadingProvider, setLoadingProvider] = useState<Provider | null>(null);\n\n  async function handleOAuth(provider: Provider) {\n    setLoadingProvider(provider);\n    const supabase = createClient();\n    await supabase.auth.signInWithOAuth({\n      provider,\n      options: { redirectTo },\n    });\n    /* redirect happens externally — reset only on error */\n    setLoadingProvider(null);\n  }\n\n  return (\n    <div className={cn(\"flex flex-col gap-2\", className)}>\n      {providers.map((p) => (\n        <Button\n          key={p}\n          variant=\"outline\"\n          loading={loadingProvider === p}\n          icon={PROVIDER_META[p].icon}\n          disabled={loadingProvider !== null}\n          onClick={() => handleOAuth(p)}\n        >\n          Continue with {PROVIDER_META[p].label}\n        </Button>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}

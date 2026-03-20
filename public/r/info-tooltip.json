@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "info-tooltip",
+  "title": "Info Tooltip",
+  "description": "An info icon with a tooltip for contextual help text.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/new-york/info-tooltip/info-tooltip.tsx",
+      "content": "/**\n * [INPUT]: Tooltip, TooltipTrigger, TooltipContent from @/components/ui/tooltip\n *          Info icon from lucide-react, cn from @/lib/utils\n * [OUTPUT]: InfoTooltip -- info icon with hover tooltip\n * [POS]: ui-patterns/info-tooltip, standalone presentational fragment\n * [PROTOCOL]: Update this header on change, then check CLAUDE.md\n */\n\"use client\";\n\nimport * as React from \"react\";\nimport { Info } from \"lucide-react\";\nimport {\n  Tooltip,\n  TooltipTrigger,\n  TooltipContent,\n} from \"@/components/ui/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\n/* ------------------------------------------------------------------ */\n/*  InfoTooltip                                                       */\n/* ------------------------------------------------------------------ */\n\ninterface InfoTooltipProps {\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  children: React.ReactNode;\n  className?: string;\n}\n\nfunction InfoTooltip({ side = \"top\", children, className }: InfoTooltipProps) {\n  return (\n    <Tooltip>\n      <TooltipTrigger asChild>\n        <button\n          type=\"button\"\n          className={cn(\n            \"inline-flex items-center justify-center text-muted-foreground\",\n            \"hover:text-foreground transition-colors\",\n            className,\n          )}\n        >\n          <Info className=\"size-4\" />\n          <span className=\"sr-only\">More info</span>\n        </button>\n      </TooltipTrigger>\n      <TooltipContent side={side}>{children}</TooltipContent>\n    </Tooltip>\n  );\n}\n\nexport { InfoTooltip };\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:block"
+}
