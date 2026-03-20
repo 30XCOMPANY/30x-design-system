@@ -1,109 +1,172 @@
-<a href="https://demo-nextjs-with-supabase.vercel.app/">
-  <img alt="Next.js and Supabase Starter Kit - the fastest way to build apps with Next.js and Supabase" src="https://demo-nextjs-with-supabase.vercel.app/opengraph-image.png">
-  <h1 align="center">Next.js and Supabase Starter Kit</h1>
-</a>
+# 30X Design System
 
-<p align="center">
- The fastest way to build apps with Next.js and Supabase
-</p>
+A comprehensive, production-ready design system built on [shadcn/ui](https://ui.shadcn.com), [Radix UI](https://radix-ui.com), and [Tailwind CSS v4](https://tailwindcss.com). 78 components across three tiers, with full dark/light theme support and a live showcase page.
 
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#demo"><strong>Demo</strong></a> ·
-  <a href="#deploy-to-vercel"><strong>Deploy to Vercel</strong></a> ·
-  <a href="#clone-and-run-locally"><strong>Clone and run locally</strong></a> ·
-  <a href="#feedback-and-issues"><strong>Feedback and issues</strong></a>
-  <a href="#more-supabase-examples"><strong>More Examples</strong></a>
-</p>
-<br/>
+## Quick Start
 
-## Features
+```bash
+# Install dependencies
+npm install
 
-- Works across the entire [Next.js](https://nextjs.org) stack
-  - App Router
-  - Pages Router
-  - Proxy
-  - Client
-  - Server
-  - It just works!
-- supabase-ssr. A package to configure Supabase Auth to use cookies
-- Password-based authentication block installed via the [Supabase UI Library](https://supabase.com/ui/docs/nextjs/password-based-auth)
-- Styling with [Tailwind CSS](https://tailwindcss.com)
-- Components with [shadcn/ui](https://ui.shadcn.com/)
-- Optional deployment with [Supabase Vercel Integration and Vercel deploy](#deploy-your-own)
-  - Environment variables automatically assigned to Vercel project
+# Run the dev server
+npm run dev
 
-## Demo
+# Open the design system showcase
+open http://localhost:3000/design-system
+```
 
-You can view a fully working demo at [demo-nextjs-with-supabase.vercel.app](https://demo-nextjs-with-supabase.vercel.app/).
+## Architecture
 
-## Deploy to Vercel
+```
+components/
+  ui/                  53 Atom components (shadcn/ui + custom)
+  ui-patterns/         19 Fragment components (composed from atoms)
+  blocks/               6 Block components (Supabase-integrated)
+hooks/                  2 Custom hooks
+app/design-system/     Live showcase with sidebar navigation
+```
 
-Vercel deployment will guide you through creating a Supabase account and project.
+### Three-Tier Component System
 
-After installation of the Supabase integration, all relevant environment variables will be assigned to the project so the deployment is fully functioning.
+| Tier | Directory | Count | Description |
+|------|-----------|-------|-------------|
+| **Atoms** | `components/ui/` | 53 | Primitive building blocks: Button, Input, Dialog, Calendar, etc. |
+| **Fragments** | `components/ui-patterns/` | 19 | Composed patterns: FilterBar, MetricCard, PageHeader, etc. |
+| **Blocks** | `components/blocks/` | 6 | Full-feature blocks with Supabase backend integration |
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&project-name=nextjs-with-supabase&repository-name=nextjs-with-supabase&demo-title=nextjs-with-supabase&demo-description=This+starter+configures+Supabase+Auth+to+use+cookies%2C+making+the+user%27s+session+available+throughout+the+entire+Next.js+app+-+Client+Components%2C+Server+Components%2C+Route+Handlers%2C+Server+Actions+and+Middleware.&demo-url=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2F&external-id=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&demo-image=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2Fopengraph-image.png)
+## Atom Components (53)
 
-The above will also clone the Starter kit to your GitHub, you can clone that locally and develop locally.
+Base primitives from shadcn/ui plus custom atoms.
 
-If you wish to just develop locally and not deploy to Vercel, [follow the steps below](#clone-and-run-locally).
+| Component | Description |
+|-----------|-------------|
+| Accordion | Collapsible content sections |
+| Alert | Inline alert banners |
+| Alert Dialog | Modal confirmation dialogs |
+| Avatar | User avatar with image/fallback |
+| Badge | Status labels — default, secondary, destructive, warning, success, outline |
+| Breadcrumb | Navigation breadcrumb trail |
+| Button | Full-featured button — 7 variants (default, destructive, outline, secondary, ghost, link, warning), loading state with spinner, icon/iconRight slots |
+| Calendar | Date calendar grid |
+| Card | Content card container |
+| Carousel | Horizontal carousel |
+| Checkbox | Checkbox input |
+| Collapsible | Collapsible panel |
+| Command | Command palette / combobox |
+| Context Menu | Right-click menu |
+| Date Picker | Date + date range picker (Popover + Calendar) |
+| Dialog | Modal dialog with DialogSection + DialogSectionSeparator |
+| Drawer | Bottom/side drawer |
+| Dropdown Menu | Dropdown menu |
+| Expanding Textarea | Auto-growing textarea |
+| Field | 10 composable form field primitives |
+| Form | react-hook-form integration |
+| Hover Card | Hover-triggered info card |
+| Input | Text input |
+| Input OTP | One-time password input |
+| Label | Form label |
+| Menubar | Horizontal menu bar |
+| Mermaid | Mermaid diagram renderer |
+| Nav Menu | Horizontal underline tab navigation |
+| Navigation Menu | Full navigation menu |
+| Pagination | Page navigation |
+| Popover | Click-triggered popover |
+| Progress | Progress bar |
+| Radio Group | Radio button group |
+| Radio Group Card | Card-style radio selection |
+| Radio Group Stacked | Stacked radio with label + description |
+| Resizable | Resizable panels |
+| Scroll Area | Custom scrollbar area |
+| Select | Select dropdown |
+| Separator | Visual separator |
+| Sheet | Slide-out panel |
+| Sidebar | App sidebar layout |
+| Skeleton | Loading placeholder |
+| Slider | Range slider |
+| Sonner | Toast notifications |
+| Switch | Toggle switch |
+| Table | HTML table primitives |
+| Tabs | Tab navigation |
+| Textarea | Multi-line text input |
+| Toggle | Toggle button |
+| Toggle Group | Toggle button group |
+| Tooltip | Hover tooltip |
+| Tree View | Hierarchical tree with expand/collapse |
 
-## Clone and run locally
+## Fragment Components (19)
 
-1. You'll first need a Supabase project which can be made [via the Supabase dashboard](https://database.new)
+Higher-level components composed from atoms.
 
-2. Create a Next.js app using the Supabase Starter template npx command
+| Component | Description |
+|-----------|-------------|
+| Admonition | Callout/notice with default, warning, destructive types |
+| Assistant Chat | AI chat input with slash-command popover |
+| Confirmation Modal | Confirm/cancel dialog with variant styling |
+| Data Input | Read-only input with copy + reveal toggle |
+| Empty State | Empty state placeholder with icon, title, actions |
+| Error Display | Error card with monospace error block + troubleshooting |
+| Filter Bar | Advanced multi-condition filter with async options, type-aware inputs, nested groups, custom components |
+| Form Item Layout | Unified form field wrapper (vertical/horizontal) |
+| Info Tooltip | Info icon + tooltip shorthand |
+| Inner Side Menu | Collapsible side menu with search, sort, empty states |
+| Logs Bar Chart | Stacked bar chart for ok/warning/error log counts |
+| Metric Card | Metric display with value, differential, sparkline, linkable header |
+| Multi Select | Multi-select with badges, search, creatable, inline-combobox mode |
+| Page Container | Page width container with size variants |
+| Page Header | Compound header with breadcrumb, icon, title, actions, navigation tabs |
+| Page Section | Page content section with vertical/horizontal orientation |
+| Status Codes | HTTP status code pills with auto-coloring |
+| Table of Contents | Scroll-aware page anchor TOC |
+| Text Confirm Dialog | Typed-confirmation guard for destructive actions |
 
-   ```bash
-   npx create-next-app --example with-supabase with-supabase-app
-   ```
+## Block Components (6)
 
-   ```bash
-   yarn create next-app --example with-supabase with-supabase-app
-   ```
+Supabase-integrated blocks — each connects to your Supabase backend.
 
-   ```bash
-   pnpm create next-app --example with-supabase with-supabase-app
-   ```
+| Component | Description |
+|-----------|-------------|
+| Social Auth | OAuth sign-in buttons (GitHub, Google) |
+| Dropzone | Drag-and-drop file upload to Supabase Storage |
+| Realtime Cursor | Live collaborative cursors via Supabase Realtime |
+| Current User Avatar | Authenticated user avatar with fallback |
+| Realtime Avatar Stack | Online user avatar stack via Supabase Presence |
+| Realtime Chat | Real-time chat via Supabase Broadcast |
 
-3. Use `cd` to change into the app's directory
+## Hooks
 
-   ```bash
-   cd with-supabase-app
-   ```
+| Hook | Description |
+|------|-------------|
+| `useInfiniteQuery` | Paginated Supabase queries with infinite scroll |
+| `useIsMobile` | Mobile viewport detection |
 
-4. Rename `.env.example` to `.env.local` and update the following:
+## Tech Stack
 
-  ```env
-  NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[INSERT SUPABASE PROJECT API PUBLISHABLE OR ANON KEY]
-  ```
-  > [!NOTE]
-  > This example uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which refers to Supabase's new **publishable** key format.
-  > Both legacy **anon** keys and new **publishable** keys can be used with this variable name during the transition period. Supabase's dashboard may show `NEXT_PUBLIC_SUPABASE_ANON_KEY`; its value can be used in this example.
-  > See the [full announcement](https://github.com/orgs/supabase/discussions/29260) for more information.
+- **Framework**: Next.js 15 (App Router)
+- **Styling**: Tailwind CSS v4 (CSS-based config)
+- **Components**: shadcn/ui (new-york style) + Radix UI
+- **Backend**: Supabase (Auth, Storage, Realtime)
+- **Charts**: recharts
+- **Icons**: lucide-react
+- **Type Safety**: TypeScript (strict)
 
-  Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+## Theming
 
-5. You can now run the Next.js local development server:
+Full dark/light mode support via CSS variables. Toggle with the theme switcher in the DS showcase sidebar. All 78 components respect the active theme.
 
-   ```bash
-   npm run dev
-   ```
+Design tokens are defined in `app/globals.css` via `@theme inline` (Tailwind v4).
 
-   The starter kit should now be running on [localhost:3000](http://localhost:3000/).
+## Setup
 
-6. This template comes with the default shadcn/ui style initialized. If you instead want other ui.shadcn styles, delete `components.json` and [re-install shadcn/ui](https://ui.shadcn.com/docs/installation/next)
+1. Copy `.env.example` to `.env.local`
+2. Add your Supabase URL and publishable key
+3. Run `npm run dev`
 
-> Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
+Block components require a Supabase project. Atom and fragment components work without any backend.
 
-## Feedback and issues
+## License
 
-Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+MIT
 
-## More Supabase examples
+---
 
-- [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments)
-- [Cookie-based Auth and the Next.js 13 App Router (free course)](https://youtube.com/playlist?list=PL5S4mPUpp4OtMhpnp93EFSo42iQ40XjbF)
-- [Supabase Auth and the Next.js App Router](https://github.com/supabase/supabase/tree/master/examples/auth/nextjs)
+Built by [30X Company](https://github.com/30XCOMPANY). Inspired by [Supabase Design System](https://supabase.com/design-system), [Radix](https://radix-ui.com), [shadcn/ui](https://ui.shadcn.com), and [Geist](https://vercel.com/font).

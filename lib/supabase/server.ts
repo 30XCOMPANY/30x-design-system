@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: @supabase/ssr createServerClient, next/headers cookies
+ * [OUTPUT]: createClient() - server-side Supabase instance with cookie auth
+ * [POS]: lib/supabase server-side factory, consumed by RSC and server actions
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 

@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: clsx, tailwind-merge
+ * [OUTPUT]: cn() class merge utility, hasEnvVars env check
+ * [POS]: lib shared utilities, consumed across all components
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 

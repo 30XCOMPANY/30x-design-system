@@ -1,3 +1,10 @@
+/**
+ * [INPUT]: cva from class-variance-authority, cn from @/lib/utils
+ * [OUTPUT]: Badge component, BadgeProps interface, badgeVariants (cva config with warning/success)
+ * [POS]: Status/label badge atom in ui/, used across data tables, cards, and status indicators
+ * [PROTOCOL]: Update this header on change, then check CLAUDE.md
+ */
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -14,6 +21,10 @@ const badgeVariants = cva(
           "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
         destructive:
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
+        warning:
+          "border-transparent bg-amber-100 text-amber-900 shadow hover:bg-amber-100/80 dark:bg-amber-900/30 dark:text-amber-400",
+        success:
+          "border-transparent bg-green-100 text-green-900 shadow hover:bg-green-100/80 dark:bg-green-900/30 dark:text-green-400",
         outline: "text-foreground",
       },
     },

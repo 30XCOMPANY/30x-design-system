@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: lib/supabase/proxy updateSession
+ * [OUTPUT]: proxy() middleware function, config matcher
+ * [POS]: Root Next.js middleware, entry point for all request interception
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { updateSession } from "@/lib/supabase/proxy";
 import { type NextRequest } from "next/server";
 

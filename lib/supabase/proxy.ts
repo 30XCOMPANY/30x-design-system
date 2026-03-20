@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: @supabase/ssr createServerClient, next/server NextResponse, lib/utils hasEnvVars
+ * [OUTPUT]: updateSession() - middleware session refresh + auth redirect
+ * [POS]: lib/supabase middleware layer, consumed by root proxy.ts
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { hasEnvVars } from "../utils";
